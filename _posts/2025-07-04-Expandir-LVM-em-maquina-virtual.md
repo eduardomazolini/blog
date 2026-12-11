@@ -1,3 +1,7 @@
+---
+title: "Expandir LVM em máquina virtual"
+---
+
 ### Para expandir o disco precisamos:
 
  1. Com fdisk

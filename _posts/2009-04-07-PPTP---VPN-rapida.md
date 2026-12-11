@@ -1,4 +1,5 @@
 ---
+title: "PPTP - VPN rápida"
 tags: [linux, vpn, wireguard]
 ---
 

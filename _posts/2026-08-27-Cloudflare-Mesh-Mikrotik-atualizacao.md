@@ -14,7 +14,7 @@ preciso extrair a configuração WireGuard do nó — e é aí que entra o
 
 Este post é uma **atualização** dos anteriores:
 
-- [Extraindo configuração do cliente WARP]({% post_url 2025-01-17-Extraindo-configurao-do-cliente-WARP %}) — o método antigo (warp-cli + jq).
+- [Extraindo configuração do cliente WARP]({% post_url 2025-01-17-Extraindo-configuracao-do-cliente-WARP %}) — o método antigo (warp-cli + jq).
 - [CloudFlare WARP no Mikrotik]({% post_url 2025-01-17-CloudFlare-WARP-p-Mikrotik %}) — os comandos de configuração no Mikrotik.
 
 A diferença: o `wgcf-connector` instala o `warp-cli` dentro de um container,

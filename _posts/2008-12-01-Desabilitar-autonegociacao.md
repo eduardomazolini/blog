@@ -1,4 +1,5 @@
 ---
+title: "Desabilitar autonegociação"
 tags: [linux, rede, voip]
 ---
 

@@ -1,4 +1,5 @@
 ---
+title: "SKYPE libera CODEC de áudio"
 tags: [asterisk, voip]
 ---
 

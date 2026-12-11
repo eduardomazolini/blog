@@ -1,4 +1,5 @@
 ---
+title: "UBNT SSH - Mudar frequência ou outro parâmetro"
 ---
 
 Esses dias peguei um PTP que estava sofrendo interferência e não conseguia acessar o lado AP por HTTP. Muito lento consegui abrir SSH.

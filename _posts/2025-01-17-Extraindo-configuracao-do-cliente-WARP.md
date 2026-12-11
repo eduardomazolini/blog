@@ -1,4 +1,5 @@
 ---
+title: "Extraindo configuração do cliente WARP"
 tags:
   - cloudflare
   - wireguard
