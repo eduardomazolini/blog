@@ -121,7 +121,40 @@ sudo update-initramfs -u
 ``` bash
 sudo update-grub
 ```
-    
+
+### Nota: compressores compilados como módulo (zstd)
+
+Se você usa `zstd`, há uma pegadinha: no Debian o `zstd` é compilado como módulo (`CONFIG_CRYPTO_ZSTD=m`), enquanto o zswap é embutido no kernel (`CONFIG_ZSWAP=y`). O zswap resolve o compressor **muito cedo no boot** — antes de o initramfs carregar o `zstd.ko` —, então o `zswap.compressor=zstd` do GRUB **falha silenciosamente e cai para `lzo`**.
+
+Confirme depois do boot:
+
+``` bash
+cat /sys/module/zswap/parameters/compressor
+# se mostrar "lzo" mesmo com zstd no GRUB, o módulo não carregou a tempo
+```
+
+Para garantir, crie um serviço systemd que aplica o compressor depois que os módulos já estão disponíveis:
+
+``` bash
+sudo tee /etc/systemd/system/zswap-zstd.service >/dev/null <<'EOF'
+[Unit]
+Description=Define compressor do zswap para zstd
+After=systemd-modules-load.service
+Before=swap.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'modprobe zstd && echo zstd > /sys/module/zswap/parameters/compressor'
+
+[Install]
+WantedBy=swap.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now zswap-zstd.service
+```
+
+O `lz4`/`lzo` não sofrem disso quando já vêm embutidos no kernel; o problema é específico de compressores que são módulos.
 
 ---
 
@@ -184,4 +217,4 @@ vm.page-cluster=0
 
 # TODO
 
-- O GRUB é o melhor lugar para salvar isso?
+- O GRUB é o melhor lugar para salvar isso? Não para compressores que são módulos (ex.: zstd) — nesses casos o serviço systemd é obrigatório.
