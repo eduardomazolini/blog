@@ -8,4 +8,4 @@ tags:
 # Meu pós-instalação do Debian
 
 
-Migrei para a série
+Migrei para a [série](https://blog.mazolini.com.br/series/debian/)
